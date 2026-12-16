@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_partner_credit_notice" model="ir.ui.view">
+        <field name="name">sale.order.form.partner.credit.notice</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[@name='sale_header']" position="after">
+                <field name="partner_has_outstanding_credit" invisible="1"/>
+                <div
+                    class="alert alert-info mb-0"
+                    role="alert"
+                    attrs="{'invisible': ['|', ('partner_id', '=', False), ('partner_has_outstanding_credit', '=', False)]}"
+                >
+                    <span>Cliente tem creditos pendentes: </span>
+                    <field
+                        name="partner_outstanding_credit_amount"
+                        widget="monetary"
+                        options="{'currency_field': 'currency_id'}"
+                        nolabel="1"
+                        class="oe_inline fw-bold"
+                    />
+                    <span
+                        attrs="{'invisible': [('partner_outstanding_credit_count', '!=', 1)]}"
+                    >
+                        em 1 lancamento.
+                    </span>
+                    <span
+                        attrs="{'invisible': [('partner_outstanding_credit_count', '&lt;=', 1)]}"
+                    >
+                        em
+                    </span>
+                    <field
+                        name="partner_outstanding_credit_count"
+                        nolabel="1"
+                        class="oe_inline"
+                        attrs="{'invisible': [('partner_outstanding_credit_count', '&lt;=', 1)]}"
+                    />
+                    <span
+                        attrs="{'invisible': [('partner_outstanding_credit_count', '&lt;=', 1)]}"
+                    >
+                        lancamentos.
+                    </span>
+                    <span>A alocacao deve ser feita na fatura.</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
